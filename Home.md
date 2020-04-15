@@ -1,1 +1,1 @@
-Welcome to the netherite wiki!
+Welcome to the WitchCraft Framework wiki!
