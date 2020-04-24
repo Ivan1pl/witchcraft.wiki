@@ -3,6 +3,58 @@
 WitchCraft Framework provides a very simple way of defining commands using annotated classes and functions. The framework will take care of everything: annotated classes will be automatically registered and added to command
 executor.
 
+## Setup
+
+You can either let WitchCraft do all the work for you, or in more advanced cases you can manually tell it to enable command management.
+
+### Automatic setup
+
+Simply extend `WitchCraftPlugin` instead of `JavaPlugin` in your main plugin class. That's it.
+
+If you want to put your command in a different package tree (i.e. neither in the same package nor in any of its subpackages) from the main plugin class, use `@Plugin` annotation on your main plugin class to tell the framework where to search for them.
+
+In most cases, this is all you need:
+```java
+public class WitchCraftExamplePlugin extends WitchCraftPlugin {
+}
+```
+
+### Manual setup
+
+If for some reason you want to manually enable command management (for example if you want to deal with some configuration before the commands are enabled), you can use `AnnotationBasedCommandExecutor` class. This is how you should do it:
+
+```java
+public class SomePlugin extends JavaPlugin {
+    private AnnotationBasedCommandExecutor annotationBasedCommandExecutor;
+
+    @Override
+    public void onEnable() {
+        super.onEnable();
+
+        // (...) do some stuff you want to deal with before the commands are enabled
+
+        try {
+            annotationBasedCommandExecutor = new AnnotationBasedCommandExecutor(this);
+        } catch (Exception e) {
+            getLogger().severe("Failed to initialize command executor, the plugin will not be enabled\n" +
+                    ExceptionUtils.getFullStackTrace(e));
+            setEnabled(false);
+        }
+    }
+
+    @Override
+    public void onDisable() {
+        super.onDisable();
+        if (annotationBasedCommandExecutor != null) {
+            annotationBasedCommandExecutor.disable();
+            annotationBasedCommandExecutor = null;
+        }
+    }
+}
+```
+
+Don't forget to use `setEnabled(false)` if there is an error, this way you will not miss any failures because the plugin simply will not load in such cases. Otherwise it will appear as loaded but none of the commands will work.
+
 ## Commands and subcommands
 
 Note: _the framework assumes that each command may have many subcommands. If your command does not use any, simply define a single subcommand with empty name._
