@@ -2,6 +2,33 @@
 
 If you want to save yourself some time and avoid some of the boring work while developing your plugins, this is a feature you need. WitchCraft will generate your `plugin.yml` for you! Of course you still need to provide all the required data for generation, but it is now much easier and quicker.
 
+## Setup
+
+You will need to add `witchcraft-plugin-generator` annotation processor to your project.
+
+### Maven
+
+Add dependency on `witchcraft-plugin-generator`:
+```xml
+<dependencies>
+    <dependency>
+        <groupId>com.ivan1pl.witchcraft</groupId>
+        <artifactId>witchcraft-plugin-generator</artifactId>
+        <version>0.4.0</version>
+        <scope>provided</scope>
+    </dependency>
+</dependencies>
+```
+
+### Gradle
+
+Add dependency on `witchcraft-plugin-generator`:
+```gradle
+dependencies {
+    annotationProcessor "com.ivan1pl.witchcraft:witchcraft-plugin-generator:0.4.0"
+}
+```
+
 ## Standard data
 
 Nothing very fancy here, this data just needs to be passed in some way, it will not appear out of nowhere. The real good thing about this is that this is all you need:
