@@ -7,4 +7,83 @@ WitchCraft Framework provides a very simple way of defining commands using annot
 Read more here: [[Commands](https://github.com/Ivan1pl/witchcraft/wiki/Commands)]
 
 # Plugin.yml generation
-TODO
+If you want to save yourself some time and avoid some of the boring work while developing your plugins, this is a feature you need. WitchCraft will generate your `plugin.yml` for you! Of course you still need to provide all the required data for generation, but it is now much easier and quicker.
+
+Read more here: [[Plugin.yml generation](https://github.com/Ivan1pl/witchcraft/wiki/Plugin.yml-generation)]
+
+# Building your plugin
+When you use external libraries in your plugin development, remember one important principle: **ALWAYS** shade your jar. This way you avoid any issues that may arise if more than one plugin uses the same library.
+
+## Maven
+
+To properly shade this library using maven tool, simply include this section in your `pom.xml`:
+
+```xml
+<build>
+    <plugins>
+        <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-shade-plugin</artifactId>
+            <version>2.3</version>
+            <executions>
+                <!-- Run shade goal on package phase -->
+
+                <execution>
+                    <phase>package</phase>
+                    <goals>
+                        <goal>shade</goal>
+                    </goals>
+                </execution>
+            </executions>
+            <configuration>
+                <relocations>
+                    <relocation>
+                        <pattern>com.ivan1pl.witchcraft</pattern>
+                        <shadedPattern>{plugin name}.com.ivan1pl.witchcraft</shadedPattern>
+                    </relocation>
+                    <relocation>
+                        <pattern>org.reflections</pattern>
+                        <shadedPattern>{plugin name}.org.reflections</shadedPattern>
+                    </relocation>
+                    <relocation>
+                        <pattern>javassist</pattern>
+                        <shadedPattern>{plugin name}.javassist</shadedPattern>
+                    </relocation>
+                </relocations>
+            </configuration>
+        </plugin>
+    </plugins>
+</build>
+```
+
+Replace `{plugin name}` with your plugin's name and that's it.
+
+## Gradle
+
+To properly shade this library using gradle tool, include this in your `build.gradle`:
+
+```gradle
+plugins {
+    id 'com.github.johnrengelman.shadow' version '5.2.0'
+    id 'java'
+    // other plugins you want to use
+}
+```
+
+Then configure relocations and replace `jar` task with `shadowJar`:
+
+```gradle
+shadowJar {
+    classifier = ''
+    relocate 'com.ivan1pl.witchcraft', '{plugin name}.com.ivan1pl.witchcraft'
+    relocate 'org.reflections', '{plugin name}.org.reflections'
+    relocate 'javassist', '{plugin name}.javassist'
+}
+
+jar {
+    enabled = false
+    dependsOn(shadowJar)
+}
+```
+
+Replace `{plugin name}` with your plugin's name and that's it.
