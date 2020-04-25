@@ -1,6 +1,31 @@
 # WitchCraft
 WitchCraft Framework is a java framework for creating Bukkit plugins. It provides annotation-based command configuration and `plugin.yml` file generation.
 
+# Setup
+If you want to use WitchCraft Framework with building tools like `maven` or `gradle`, you will need to add Ivan1pl's repository.
+
+## Maven
+
+```xml
+<repositories>
+    <repository>
+        <id>ivan1pl</id>
+        <name>ivan1pl</name>
+        <url>http://nexus.ivan1pl.com/repository/maven-releases/</url>
+    </repository>
+</repositories>
+```
+
+## Gradle
+
+```gradle
+repositories {
+    maven {
+        url 'http://nexus.ivan1pl.com/repository/maven-releases/'
+    }
+}
+```
+
 # Commands
 WitchCraft Framework provides a very simple way of defining commands using annotated classes and functions. The framework will take care of everything: annotated classes will be automatically registered and added to command executor.
 
