@@ -9,7 +9,34 @@ You can either let WitchCraft do all the work for you, or in more advanced cases
 
 ### Automatic setup
 
-Simply extend `WitchCraftPlugin` instead of `JavaPlugin` in your main plugin class. That's it.
+You will need to add `witchcraft-plugin` library to your project.
+
+#### Maven
+
+Add dependency on `witchcraft-plugin`:
+```xml
+<dependencies>
+    <dependency>
+        <groupId>com.ivan1pl.witchcraft</groupId>
+        <artifactId>witchcraft-plugin</artifactId>
+        <version>0.4.0</version>
+        <scope>compile</scope>
+    </dependency>
+</dependencies>
+```
+
+#### Gradle
+
+Add dependency on `witchcraft-plugin`:
+```gradle
+dependencies {
+    compile "com.ivan1pl.witchcraft:witchcraft-plugin:0.4.0"
+}
+```
+
+#### Setup
+
+Then simply extend `WitchCraftPlugin` instead of `JavaPlugin` in your main plugin class. That's it.
 
 If you want to put your command in a different package tree (i.e. neither in the same package nor in any of its subpackages) from the main plugin class, use `@Plugin` annotation on your main plugin class to tell the framework where to search for them.
 
@@ -21,7 +48,36 @@ public class WitchCraftExamplePlugin extends WitchCraftPlugin {
 
 ### Manual setup
 
-If for some reason you want to manually enable command management (for example if you want to deal with some configuration before the commands are enabled), you can use `AnnotationBasedCommandExecutor` class. This is how you should do it:
+If for some reason you want to manually enable command management (for example if you want to deal with some configuration before the commands are enabled), you can use `AnnotationBasedCommandExecutor` class.
+
+You will need to add `witchcraft-commands` library to your project.
+
+#### Maven
+
+Add dependency on `witchcraft-commands`:
+```xml
+<dependencies>
+    <dependency>
+        <groupId>com.ivan1pl.witchcraft</groupId>
+        <artifactId>witchcraft-commands</artifactId>
+        <version>0.4.0</version>
+        <scope>compile</scope>
+    </dependency>
+</dependencies>
+```
+
+#### Gradle
+
+Add dependency on `witchcraft-commands`:
+```gradle
+dependencies {
+    compile "com.ivan1pl.witchcraft:witchcraft-commands:0.4.0"
+}
+```
+
+#### Setup
+
+This is how you can use `AnnotationBasedCommandExecutor`:
 
 ```java
 public class SomePlugin extends JavaPlugin {
