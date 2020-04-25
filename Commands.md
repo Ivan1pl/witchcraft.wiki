@@ -183,3 +183,34 @@ The framework will automatically complete only subcommand names and player names
 The framework will automatically generate help pages for your commands. They are registered as subcommands named "help". If there are many subcommants and the help message would be too long, it will be automatically divided into pages. Help message is interactive - you can navigate to different pages simply by clicking on the message text, and if you click on any of the subcommands, it will display help for that subcommand.
 
 If you want to prepare help message yourself, simply create your own subcommand named "help" - default help messages will not be generated if you do.
+
+#### Preserving parameter names
+
+Generated help messages will use method parameter names as command parameter names. By default java compiler discards such information during compilation. You can tell java compiler to preserve parameter names by passing `-parameters` argument to it.
+
+##### Maven
+
+Java compiler command line parameters can be configured in `maven-compiler-plugin` configuration.
+
+```xml
+<plugin>
+    <artifactId>maven-compiler-plugin</artifactId>
+    <configuration>
+        <source>1.8</source>
+        <target>1.8</target>
+        <compilerArgs>
+            <arg>-parameters</arg>
+        </compilerArgs>
+    </configuration>
+</plugin>
+```
+
+##### Gradle
+
+Simply add this in your `build.gradle` file.
+
+```gradle
+tasks.withType(JavaCompile) {
+    options.compilerArgs << '-parameters'
+}
+```
