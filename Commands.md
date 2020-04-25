@@ -177,3 +177,9 @@ But even here, if a type is not yet supported, the framework provides a way to u
 ### Tab completion
 
 The framework will automatically complete only subcommand names and player names (more types will be added in the future). However, it is very easy to provide possible tab completions to any other parameter: simply create a class implementing `TabCompleter` interface (it contains only one method `Set<String> getSuggestions(String partial)` returning all suggestions for given partial value) and annotate the parameter with `@TabComplete` annotation.
+
+### Help
+
+The framework will automatically generate help pages for your commands. They are registered as subcommands named "help". If there are many subcommants and the help message would be too long, it will be automatically divided into pages. Help message is interactive - you can navigate to different pages simply by clicking on the message text, and if you click on any of the subcommands, it will display help for that subcommand.
+
+If you want to prepare help message yourself, simply create your own subcommand named "help" - default help messages will not be generated if you do.
