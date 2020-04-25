@@ -36,6 +36,12 @@ If you want to save yourself some time and avoid some of the boring work while d
 
 Read more here: [[Plugin.yml generation](https://github.com/Ivan1pl/witchcraft/wiki/Plugin.yml-generation)]
 
+# Other features
+
+WitchCraft Framework comes with several other features, mostly added to be used within other features of the project. However, you can use them separately, you don't even need to include libraries containing those other features, thus keeping your jar file small.
+
+Read more here: [[Other features](https://github.com/Ivan1pl/witchcraft/wiki/Other-features)]
+
 # Building your plugin
 When you use external libraries in your plugin development, remember one important principle: **ALWAYS** shade your jar. This way you avoid any issues that may arise if more than one plugin uses the same library.
 
