@@ -5,13 +5,9 @@ executor.
 
 ## Setup
 
-You can either let WitchCraft do all the work for you, or in more advanced cases you can manually tell it to enable command management.
-
-### Automatic setup
-
 You will need to add `witchcraft-plugin` library to your project.
 
-#### Maven
+### Maven
 
 Add dependency on `witchcraft-plugin`:
 ```xml
@@ -19,22 +15,22 @@ Add dependency on `witchcraft-plugin`:
     <dependency>
         <groupId>com.ivan1pl.witchcraft</groupId>
         <artifactId>witchcraft-plugin</artifactId>
-        <version>0.4.0</version>
+        <version>0.5.0</version>
         <scope>compile</scope>
     </dependency>
 </dependencies>
 ```
 
-#### Gradle
+### Gradle
 
 Add dependency on `witchcraft-plugin`:
 ```gradle
 dependencies {
-    compile "com.ivan1pl.witchcraft:witchcraft-plugin:0.4.0"
+    compile "com.ivan1pl.witchcraft:witchcraft-plugin:0.5.0"
 }
 ```
 
-#### Setup
+### Setup
 
 Then simply extend `WitchCraftPlugin` instead of `JavaPlugin` in your main plugin class. That's it.
 
@@ -46,70 +42,17 @@ public class WitchCraftExamplePlugin extends WitchCraftPlugin {
 }
 ```
 
-### Manual setup
+### Additional logic during initialization
 
-If for some reason you want to manually enable command management (for example if you want to deal with some configuration before the commands are enabled), you can use `AnnotationBasedCommandExecutor` class.
+You may want to add some logic during plugin initialization. The method `onEnable` has been marked as `final` which means you can no longer override it. Two other methods have been provided instead: `preInit` and `postInit`. The first one is invoked before WitchCraft initializes (before the plugin is scanned for commands and before dependency injection). The second one is invoked after WitchCraft initializes.
 
-You will need to add `witchcraft-commands` library to your project.
-
-#### Maven
-
-Add dependency on `witchcraft-commands`:
-```xml
-<dependencies>
-    <dependency>
-        <groupId>com.ivan1pl.witchcraft</groupId>
-        <artifactId>witchcraft-commands</artifactId>
-        <version>0.4.0</version>
-        <scope>compile</scope>
-    </dependency>
-</dependencies>
-```
-
-#### Gradle
-
-Add dependency on `witchcraft-commands`:
-```gradle
-dependencies {
-    compile "com.ivan1pl.witchcraft:witchcraft-commands:0.4.0"
-}
-```
-
-#### Setup
-
-This is how you can use `AnnotationBasedCommandExecutor`:
-
+A natural use for `preInit` method is saving default config:
 ```java
-public class SomePlugin extends JavaPlugin {
-    private AnnotationBasedCommandExecutor annotationBasedCommandExecutor;
-
-    @Override
-    public void onEnable() {
-        super.onEnable();
-
-        // (...) do some stuff you want to deal with before the commands are enabled
-
-        try {
-            annotationBasedCommandExecutor = new AnnotationBasedCommandExecutor(this);
-        } catch (Exception e) {
-            getLogger().severe("Failed to initialize command executor, the plugin will not be enabled\n" +
-                    ExceptionUtils.getFullStackTrace(e));
-            setEnabled(false);
-        }
-    }
-
-    @Override
-    public void onDisable() {
-        super.onDisable();
-        if (annotationBasedCommandExecutor != null) {
-            annotationBasedCommandExecutor.disable();
-            annotationBasedCommandExecutor = null;
-        }
-    }
+@Override
+protected void preInit() {
+    saveDefaultConfig();
 }
 ```
-
-Don't forget to use `setEnabled(false)` if there is an error, this way you will not miss any failures because the plugin simply will not load in such cases. Otherwise it will appear as loaded but none of the commands will work.
 
 ## Commands and subcommands
 
@@ -226,13 +169,40 @@ For other parameters, this is a (still growing) list of all currently supported 
 * `Float`
 * `double`
 * `Double`
+* `Biome`
+* `BlockData`
+* `EntityEffect`
+* `EntityType`
+* `EquipmentSlot`
+* `GameMode`
+* `Instrument`
+* `Material`
 * `Player`
+* `PotionType`
+* `WeatherType`
+* `World`
+* `WorldType`
 
-But even here, if a type is not yet supported, the framework provides a way to use it. You can use the annotation `@Adapter` and create a class implementing the `TypeAdapter` interface. The interface contains only one method `Object convert(String arg)` which provides a way to convert a `String` value to your desired type.
+But even here, if a type is not yet supported, the framework provides a way to use it. You can use the annotation `@Adapter` and create a class implementing the `TypeAdapter` interface and annotated with `@Managed` annotation. The interface contains only one method `Object convert(String arg)` which provides a way to convert a `String` value to your desired type. Your class should be located in the same package tree as your plugin class (or the one indicated by `@Plugin` annotation if you use it) and should contain a single public constructor with parameters supported by dependency injection feature.
 
 ### Tab completion
 
-The framework will automatically complete only subcommand names and player names (more types will be added in the future). However, it is very easy to provide possible tab completions to any other parameter: simply create a class implementing `TabCompleter` interface (it contains only one method `Set<String> getSuggestions(String partial)` returning all suggestions for given partial value) and annotate the parameter with `@TabComplete` annotation.
+The framework will automatically complete subcommand names and parameters of the following types (more types will be added in the future):
+* `Biome`
+* `BlockData`
+* `EntityEffect`
+* `EntityType`
+* `EquipmentSlot`
+* `GameMode`
+* `Instrument`
+* `Material`
+* `Player`
+* `PotionType`
+* `WeatherType`
+* `World`
+* `WorldType`
+
+However, it is very easy to provide possible tab completions to any other parameter: simply create a class implementing `TabCompleter` interface (it contains only one method `Set<String> getSuggestions(String partial)` returning all suggestions for given partial value), annotate that class with `@Managed` annotation and annotate the parameter with `@TabComplete` annotation. Your class should be located in the same package tree as your plugin class (or the one indicated by `@Plugin` annotation if you use it) and should contain a single public constructor with parameters supported by dependency injection feature.
 
 ### Help
 
