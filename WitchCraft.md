@@ -26,6 +26,12 @@ repositories {
 }
 ```
 
+# Dependency injection
+
+WitchCraft Framework will create instances of your classes for you, and it will also link them together. Your classes can depend on other classes or configuration values. The framework will create a single instance of each managed class. Dependencies are injected by constructor parameters.
+
+Read more here: [[Dependency injection](https://github.com/Ivan1pl/witchcraft/wiki/Dependency-injection)]
+
 # Commands
 WitchCraft Framework provides a very simple way of defining commands using annotated classes and functions. The framework will take care of everything: annotated classes will be automatically registered and added to command executor.
 
