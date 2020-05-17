@@ -4,7 +4,7 @@ WitchCraft comes with its own JDBC module that can be enabled if you need it, bu
 
 ## Setup
 
-To use any module, you will need to setup dependency injection first. This was explained earlier in this document. When that's done, you will need to add `witchcraft-jdbc` library to your project.
+To use any module, you will need to setup [dependency injection](https://github.com/Ivan1pl/witchcraft/wiki/Dependency-injection) first. When that's done, you will need to add `witchcraft-jdbc` library to your project.
 
 ### Maven
 
@@ -86,7 +86,7 @@ This module comes with automated transaction management. If you want to do somet
 
 ## Shading
 
-As explained later in this document, you should shade your jar when using external libraries. If you use this module, you will also need to relocate, apart from packages mentioned there, the following packages:
+As explained in [building tips](https://github.com/Ivan1pl/witchcraft/wiki/WitchCraft#building-your-plugin), you should shade your jar when using external libraries. If you use this module, you will also need to relocate, apart from packages mentioned there, the following packages:
 * `org.apache.commons.dbcp2`
 * `org.apache.commons.pool2`
 * `org.apache.commons.logging`
