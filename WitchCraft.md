@@ -32,10 +32,24 @@ WitchCraft Framework will create instances of your classes for you, and it will 
 
 Read more here: [[Dependency injection](https://github.com/Ivan1pl/witchcraft/wiki/Dependency-injection)]
 
+# Modules
+
+WitchCraft allows its users to create their own modules and hook them into the framework. This section explains how to do that. Predefined modules will be explained in separate sections.
+
+To be able to create modules, you need the exact same dependencies as for the dependency injection feature.
+
+Read more here: [[Modules](https://github.com/Ivan1pl/witchcraft/wiki/Modules)]
+
 # Commands
 WitchCraft Framework provides a very simple way of defining commands using annotated classes and functions. The framework will take care of everything: annotated classes will be automatically registered and added to command executor.
 
 Read more here: [[Commands](https://github.com/Ivan1pl/witchcraft/wiki/Commands)]
+
+# JDBC module
+
+WitchCraft comes with its own JDBC module that can be enabled if you need it, but does not need to be included in your classpath. This module makes database connection management very easy. It will create connections for you, it supports named query parameters and greatly simplifies transaction management. And it will work with any JDBC you want! You can use PostgreSQL, MySQL, Oracle, pretty much any database for which a JDBC driver exists.
+
+Read more here: [[JDBC module](https://github.com/Ivan1pl/witchcraft/wiki/JDBC-module)]
 
 # Plugin.yml generation
 If you want to save yourself some time and avoid some of the boring work while developing your plugins, this is a feature you need. WitchCraft will generate your `plugin.yml` for you! Of course you still need to provide all the required data for generation, but it is now much easier and quicker.
